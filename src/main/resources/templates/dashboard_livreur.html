@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Livreur - FlexSend</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>FlexSend</h2>
+        <nav>
+            <a th:href="@{/dashboard_livreur}"><i data-lucide="home"></i> Accueil</a>
+            <a th:href="@{/livreur/mesMissions}"><i data-lucide="list"></i> Mes missions</a>
+            <a th:href="@{/logout}"><i data-lucide="log-out"></i> Déconnexion</a>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher...">
+                <button><i data-lucide="search"></i></button>
+            </div>
+            <div class="header-icons">
+                <i data-lucide="bell"></i>
+                <div class="profile">
+                    <img src="/static/img/avatar.png" alt="Profil">
+                    <span th:text="${session.utilisateur.nom}">Livreur</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main container -->
+        <main>
+            <!-- Cards -->
+            <section class="cards">
+                <div class="card"><i data-lucide="truck"></i><h3>Missions acceptées</h3><p th:text="${missionsAcceptees}">0</p></div>
+                <div class="card"><i data-lucide="wallet"></i><h3>Gains</h3><p th:text="${gains}">0 XAF</p></div>
+            </section>
+
+            <!-- Tableau -->
+            <section class="table-section">
+                <h2>Missions disponibles</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Client</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="mission : ${missionsDisponibles}">
+                            <td th:text="${mission.id}"></td>
+                            <td th:text="${mission.description}"></td>
+                            <td th:text="${mission.client.nom}"></td>
+                            <td>
+                                <form th:action="@{/livreur/accepterMission}" method="post">
+                                    <input type="hidden" name="missionId" th:value="${mission.id}">
+                                    <input type="hidden" name="livreurId" th:value="${session.utilisateur.id}">
+                                    <button class="btn-accept">Accepter</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 FlexSend - Tous droits réservés</p>
+        </footer>
+    </div>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

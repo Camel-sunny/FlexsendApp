@@ -1,0 +1,13 @@
+# Maven target
+/target/
+
+# IntelliJ / Eclipse / NetBeans
+/.idea/
+/*.iml
+/.classpath
+/.project
+/.settings/
+
+# OS files
+.DS_Store
+Thumbs.db

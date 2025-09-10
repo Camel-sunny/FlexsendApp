@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Créer Mission - FlexSend</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard_A.css}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>FlexSend</h2>
+        <nav>
+            <a th:href="@{/dashboard_client}"><i data-lucide="home"></i> Tableau de bord</a>
+            <a class="active" th:href="@{/creer_mission}"><i data-lucide="plus-circle"></i> Créer mission</a>
+            <a th:href="@{/missions_liste}"><i data-lucide="list"></i> Mes missions</a>
+            <a th:href="@{/colis?action=lister}"><i data-lucide="package"></i> Mes colis</a>
+            <a th:href="@{/logout}"><i data-lucide="log-out"></i> Déconnexion</a>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <header class="header">
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher une mission...">
+                <button><i data-lucide="search"></i></button>
+            </div>
+            <div class="header-icons">
+                <i data-lucide="bell"></i>
+                <div class="profile">
+                    <img src="/static/img/avatar.png" alt="Profil">
+                    <span th:text="${session.utilisateur.nom}">Client</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <h1><i data-lucide="plus-circle"></i> Créer une mission</h1>
+            <form th:action="@{/mission}" method="post">
+                <label>Description</label>
+                <input type="text" name="description" required>
+
+                <label>Adresse départ</label>
+                <input type="text" name="adresseDepart" required>
+
+                <label>Adresse destination</label>
+                <input type="text" name="adresseDestination" required>
+
+                <label>Date livraison</label>
+                <input type="date" name="dateLivraison" required>
+
+                <button type="submit">Créer mission</button>
+            </form>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 FlexSend</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

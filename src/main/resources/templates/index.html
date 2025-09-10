@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - FlexSend</title>
+    <link rel="stylesheet" th:href="@{/Static/css/index.css}"/>
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenue sur <span>FlexSend</span></h1>
+        <p>Choisissez votre rôle pour continuer</p>
+
+        <div class="role-cards">
+            <!-- Carte Client -->
+            <div class="card">
+                <h2> Client</h2>
+                <p>Envoyez vos colis facilement et suivez vos missions en temps réel.</p>
+                <div class="actions">
+                    <a href="login.html?role=CLIENT" class="btn btn-primary">Se connecter</a>
+                    <a href="inscription.html?role=CLIENT" class="btn btn-secondary">S'inscrire</a>
+                </div>
+            </div>
+
+            <!-- Carte Livreur -->
+            <div class="card">
+                <h2>🚚 Livreur</h2>
+                <p>Acceptez des missions, livrez des colis et gagnez de l'argent.</p>
+                <div class="actions">
+                    <a href="login.html?role=LIVREUR" class="btn btn-primary">Se connecter</a>
+                    <a href="inscription.html?role=LIVREUR" class="btn btn-secondary">S'inscrire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

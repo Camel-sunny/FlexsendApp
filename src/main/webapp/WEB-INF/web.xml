@@ -1,0 +1,38 @@
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>FlexSend</display-name>
+
+    <servlet>
+        <servlet-name>UtilisateurController</servlet-name>
+        <servlet-class>controller.UtilisateurController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UtilisateurController</servlet-name>
+        <url-pattern>/utilisateur</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ColisController</servlet-name>
+        <servlet-class>controller.ColisController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ColisController</servlet-name>
+        <url-pattern>/colis</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LivreurController</servlet-name>
+        <servlet-class>controller.LivreurController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LivreurController</servlet-name>
+        <url-pattern>/livreur/*</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+
+
